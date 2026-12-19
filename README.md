@@ -5,6 +5,7 @@
 **Կայքը՝ https://sellnex-competitors.tigranaghajanyan71.workers.dev**
 
 Մեկ էջանոց նկարագրություն՝ [docs/how-it-works.md](docs/how-it-works.md)։
+3 դեպք, երբ Claude-ը սխալվեց՝ [docs/claude-mistakes.md](docs/claude-mistakes.md)։
 Մաս 1-ի հետազոտությունը՝ [docs/part1/mas-1-hetazotutyun.md](docs/part1/mas-1-hetazotutyun.md) (10 ապրանքի մանրամասները, ծառայությունների համեմատությունը, սքրինշոթերը և էսքիզը նույն թղթապանակում են)։
 
 ## Էջերը
