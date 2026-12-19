@@ -15,8 +15,9 @@ export default function ProductPage({ id }) {
   const [err, setErr] = useState(null);
   const [marks, setMarks] = useState(() => getMarks(id));
   const [tab, setTab] = useState('direct');
+  const [last, setLast] = useState(null); // վերջին նշման ազդեցությունը
 
-  useEffect(() => { setP(null); setErr(null); setMarks(getMarks(id)); loadProduct(id).then(setP, e => setErr(String(e))); }, [id]);
+  useEffect(() => { setP(null); setErr(null); setLast(null); setMarks(getMarks(id)); loadProduct(id).then(setP, e => setErr(String(e))); }, [id]);
 
   // Վաճառողի նշումները փոխում են խմբերը. «մրցակից չէ» → ❌, «ուղիղ է» → ✅։ Խորհուրդը վերահաշվվում է նույն decide()-ով։
   const view = useMemo(() => {
@@ -44,8 +45,23 @@ export default function ProductPage({ id }) {
   if (!p || !view) return <p className="wrap msg">{t('loading')}</p>;
   const d = view.decision;
   const profit = p.price != null ? p.price - p.cost : null;
-  const mark = (c, m) => setMarks(Object.assign({}, setMark(p.id, c.id, m, c.model)));
-  const list = view.comps.filter(c => c.verdict === tab);
+  const mark = (c, m) => {
+    setLast({ name: c.name, mark: m, wasInPool: view.pool.has(c.id), prev: view.decision });
+    setMarks(Object.assign({}, setMark(p.id, c.id, m, c.model)));
+  };
+  // Նշված քարտը մնում է նաև իր սկզբնական խմբում (գունաթափ), որ չանհետանա աչքի առջևից
+  const list = view.comps.filter(c => c.verdict === tab || (c.mark && c.model === tab));
+  const short = x => actionName(x.action, lang) + (x.target ? ' → ' + rub(x.target) : '') + (x.market != null ? ' · ' + t('marketShort') + ' ' + rub(x.market) : '');
+  const same = (a, b) => a.action === b.action && a.target === b.target;
+  let effect = null;
+  if (last) {
+    const now = view.decision;
+    if (!last.mark) effect = t('effUndo') + ' ' + short(now);
+    else if (!same(last.prev, now)) effect = t('effChanged') + ' ' + short(last.prev) + '  ⟶  ' + short(now);
+    else if (last.prev.market !== now.market) effect = t('effMarket') + ' ' + rub(last.prev.market) + ' → ' + rub(now.market) + '. ' + t('effSameAdvice');
+    else if (!last.wasInPool && last.mark === 'not') effect = t('effNotInPool');
+    else effect = t('effSameAdvice');
+  }
 
   return (
     <div className="wrap page">
@@ -62,7 +78,8 @@ export default function ProductPage({ id }) {
           <span className="pbadge">{t('tier_' + view.prio.key)}</span>
           <h2>{actionName(d.action, lang)}{d.target ? ' → ' + rub(d.target) : ''}</h2>
           <p>{decisionText(d, lang)}</p>
-          {view.hasMarks && <p className="note">{t('recalculated')} <button className="link" onClick={() => { clearMarks(p.id); setMarks({}); }}>{t('resetMarks')}</button></p>}
+          {effect && <p className="effect" role="status">{effect}</p>}
+          {view.hasMarks && <p className="note">{t('recalculated')} {t('withoutMarks')}: {short(p.decision)}. <button className="link" onClick={() => { clearMarks(p.id); setMarks({}); setLast(null); }}>{t('resetMarks')}</button></p>}
         </div>
         <dl className="figs">
           <div><dt>{t('yourPrice')}</dt><dd>{rub(p.price)}<small>{unitPrice(p.unit, t)}</small></dd></div>
@@ -102,7 +119,7 @@ export default function ProductPage({ id }) {
         {!list.length && <p className="msg">{t('noComps')}</p>}
         <ul className="clist">
           {list.map(c => (
-            <li key={c.id} className={'comp v-' + c.verdict + (view.pool.has(c.id) ? ' inpool' : '')}>
+            <li key={c.id} className={'comp v-' + c.verdict + (view.pool.has(c.id) ? ' inpool' : '') + (c.mark && c.verdict !== tab ? ' moved' : '')}>
               <div className="c-top">
                 <a className="c-name" href={wbUrl(c.id)} target="_blank" rel="noopener noreferrer">{c.name}</a>
                 <span className="c-price"><b>{rub(c.price)}</b><small>{unitPrice(c.unit, t)}</small></span>

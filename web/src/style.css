@@ -187,3 +187,5 @@ tr.hl td { background: color-mix(in srgb, var(--key) 35%, transparent); font-wei
 }
 .c-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 @media (max-width: 480px) { .c-top { grid-template-columns: minmax(0, 1fr); } .c-price { text-align: left; } .c-price b { display: inline; margin-right: 8px; } }
+.effect { background: var(--key); color: #101418; border-radius: 8px; padding: 8px 12px; font-size: 15px !important; font-weight: 600; }
+.comp.moved { opacity: .55; border-style: dashed; }
