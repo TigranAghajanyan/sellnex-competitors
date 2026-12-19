@@ -65,6 +65,8 @@ export function checkAllowance(cheaper) {
 }
 const SEGMENT_X = 6;        // միավորի գնի այս տարբերությունից՝ այլ գնային սեգմենտ
 
+const FOOD_HINT = /сладост|сладк|конфет|шоколад|киндер|kinder|желе|леден|жеват|карамел|мармелад|десерт|угощен|вкус|печен|вафл|торт|зефир|пастил|драже|глазур|какао|орех|ягод|фрукт|chocolate|candy|sweet|(^|[^а-я])\d+[.,]?\d* ?(г|гр|грамм|кг)([^а-я]|$)/;
+
 export function classify(own, cand) {
   const a = own.prof, b = cand.prof;
   const why = [];
@@ -81,6 +83,11 @@ export function classify(own, cand) {
   // Տ. տեսակ
   if (a.type === 'nonfood' || b.type === 'nonfood') {
     return { verdict: 'no', why: ['Տ'], notes: ['ուտելիք չէ'] };
+  }
+  // v4. անհայտ տեսակի թեկնածուն, որը նման չէ ուտելիքի (կարաոկե, սրբիչ, վիտամին…) → ❌։
+  // WB-ի որոնումը մաքրված չէ, և նման քարտերը v3-ում սխալմամբ 🟡 էին։
+  if (b.type === 'unknown' && !FOOD_HINT.test(String(cand.card.name || '').toLowerCase())) {
+    return { verdict: 'no', why: ['Տ'], notes: ['տեսակը անհայտ է, նման չէ ուտելիքի'] };
   }
   if (a.type === 'unknown' || b.type === 'unknown') {
     return { verdict: 'indirect', why: ['Տ'], notes: ['տեսակը չհաջողվեց որոշել'] };

@@ -13,7 +13,7 @@ export function priority(r) {
   const price = r.price || 0;
   const floor = (r.cost || 0) + (r.minProfit || 0);
   let key = 'ok', impact = 0;
-  if (d.action === 'no_price' || d.action === 'review' || d.action === 'check_card') { key = 'data'; }
+  if (d.action === 'no_price' || d.action === 'review' || d.action === 'check_card' || d.action === 'thin') { key = 'data'; }
   else if (d.status === 'loss') { key = 'loss'; impact = floor - price; }
   else if (d.status === 'low') { key = 'low'; impact = floor - price; }
   else if (d.action === 'lower') { key = 'over'; impact = price - (d.target || price); }

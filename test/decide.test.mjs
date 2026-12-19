@@ -15,14 +15,26 @@ test('100 ապրանք, բոլորը՝ որոշումով', () => {
   results.forEach(r => assert.ok(r.decision.action && r.decision.reason, r.id));
 });
 
-test('որոշումը և հայերեն տեքստը նույնն են, ինչ v3-ում', () => {
+test('որոշումը և հայերեն տեքստը նույնն են, ինչ v3-ում (բացի v4-ի «քիչ մրցակից» կանոնից)', () => {
+  let thin = 0;
   results.forEach(r => {
     if (!r.price) return;
+    if (r.decision.reason === 'thin_raise' || r.decision.reason === 'thin_hold') { thin++; assert.ok(r.decision.n > 0 && r.decision.n < 3, r.id); return; }
     const o = original({ price: r.price, cost: r.cost, minProfit: r.minProfit, unit: r.unit, units: r.units }, r.comps);
     assert.strictEqual(r.decision.action, o.action, r.id);
     assert.strictEqual(r.decision.target, o.target, r.id);
     assert.strictEqual(decisionText(r.decision, 'hy'), o.text, r.id);
   });
+  assert.ok(thin <= 10, 'thin ' + thin);
+});
+
+test('v4. 1–2 քարտով շուկա → գնի խորհուրդ չկա, վնասի դեպքում՝ բարձրացնել մինչև նվազագույնը', () => {
+  const one = [{ id: '1', verdict: 'disputed', unit: { per: '100g', v: 100 }, flags: [], feedbacks: 400 }];
+  const own = { price: 1003, cost: 1012, minProfit: 120, unit: { per: '100g', v: 228 }, units: 4.4 };
+  const d = decide(own, one);
+  assert.strictEqual(d.reason, 'thin_raise');
+  assert.strictEqual(d.target, 1130);
+  assert.strictEqual(decide(Object.assign({}, own, { cost: 500 }), one).action, 'thin');
 });
 
 test('«իջեցնել» երբեք նվազագույն շահույթից ցածր չէ', () => {

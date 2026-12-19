@@ -1,5 +1,5 @@
 // Վաճառողի որոշումը՝ ինքնարժեքով, նվազագույն շահույթով և ուղիղ մրցակիցների գներով։
-// Տրամաբանությունը նույնն է, ինչ ../algoritm/decide.mjs (v3), միայն տեքստի փոխարեն
+// Տրամաբանությունը ../algoritm/decide.mjs-ից է (v3) + v4-ի MIN_POOL կանոնը։ Տեքստի փոխարեն
 // վերադարձվում է `reason` կոդը։ Տեքստը (հայերեն/ռուսերեն) կազմում է i18n.mjs-ը։
 // Ստուգում. test/decide.test.mjs-ը համեմատում է երկու տարբերակի ելքը 100 ապրանքի վրա։
 
@@ -8,6 +8,8 @@ const median = xs => {
   const s = xs.slice().sort((a, b) => a - b), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
+// v4. 1–2 քարտով շուկայական գինը անվստահելի է (Twix-ի դեպքը. միակ «մրցակիցը» Коммунарка-ի կշռովի կոնֆետներն էին)
+export const MIN_POOL = 3;
 export const r10 = x => Math.round(x / 10) * 10;
 
 export const isClean = (c, ownUnit) =>
@@ -31,6 +33,7 @@ export function decide(own, comps) {
   if (live.length >= 3) { pool = live; basis += ', live'; }
   const same = comps.filter(c => c.sameItem && clean(c));
   const out = { status, profit, floor, basis, n: pool.length, nSame: same.length, poolIds: pool.map(c => c.id) };
+  const thin = pool.length > 0 && pool.length < MIN_POOL;
   const done = (action, reason, extra) => Object.assign(out, { action, reason }, extra || {});
 
   if (!own.unit) return done('check_card', 'no_size');
@@ -52,6 +55,12 @@ export function decide(own, comps) {
       if (status !== 'ok') return done('exit', 'same_exit');
       if (own.price > floor * 1.02) return done('lower', 'same_lower', { target: r10(floor) });
     }
+  }
+
+  // Նույն ապրանքի համեմատությունը վերևում է. այն վստահելի է նաև 1 քարտով
+  if (thin) {
+    if (status !== 'ok') return done('raise', 'thin_raise', { target: r10(floor) });
+    return done('thin', 'thin_hold');
   }
 
   // Չափազանց մեծ տարբերությունը հավանաբար չափման սխալ է
