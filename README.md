@@ -4,6 +4,8 @@
 
 **Կայքը՝ https://sellnex-competitors.tigranaghajanyan71.workers.dev**
 
+Մեկ էջանոց նկարագրություն՝ [docs/how-it-works.md](docs/how-it-works.md)։
+
 ## Էջերը
 
 | Էջ | Ինչ է անում |
