@@ -1,0 +1,229 @@
+<title>Մրցակիցների էկրանի էսքիզ</title>
+<meta name="claude:search" content="Էսքիզ Wildberries-ի վաճառողի համար նախատեսված էկրանի, որը ցույց է տալիս ով է ապրանքի մրցակիցը և ինչ անել գնի հետ։ Համակարգչի տարբերակում ձախում ապրանքների ցուցակն է՝ դասավորված ըստ հրատապության, աջում՝ ապրանքի խորհուրդը, գնի գիծը և մրցակիցները խմբերով։ Հեռախոսի տարբերակում մեկ ապրանքը մեկ քարտ է։ Նման է SaaS վահանակի կամ wireframe մոդելի։">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Noto+Sans+Armenian:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f6,#0c0f12);--card:light-dark(#fff,#161b20);--ink:light-dark(#101418,#e8ecef);--mute:light-dark(#5b6670,#9aa6b0);
+--line:light-dark(#e3e6ea,#2a3138);--soft:light-dark(#f6f7f9,#1c2228);--key:light-dark(#ffd84a,#ffd84a);--keyink:#101418;
+--red:light-dark(#9a3b22,#f0a48c);--redbg:light-dark(#f7e7e1,#3a2119);
+--grn:light-dark(#2f5e3c,#9fd3ad);--grnbg:light-dark(#e4efe7,#1b3022);
+--blu:light-dark(#34507a,#a9c1e6);--blubg:light-dark(#e6ebf3,#1d2738);
+--amb:light-dark(#7a5a12,#e8c77a);--ambbg:light-dark(#f5eedb,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,"Noto Sans Armenian",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.08;margin:0 0 6px;font-weight:700}
+.lead{color:var(--mute);margin:0;max-width:70ch}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;margin-top:22px}
+@media(max-width:1100px){.stage{grid-template-columns:minmax(0,1fr)}.phone{justify-self:center}}
+.lbl{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:600}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.bar{display:flex;gap:18px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:700;font-size:17px}.nav{display:flex;gap:16px;color:var(--mute);font-size:14px;flex-wrap:wrap}.nav b{color:var(--ink);font-weight:600}
+.shop{margin-left:auto;font-size:13px;color:var(--mute)}
+.app{display:grid;grid-template-columns:330px minmax(0,1fr);min-height:640px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line)}}
+.side{border-right:1px solid var(--line);background:var(--soft)}
+.sum{padding:16px 16px 6px}.sum h2{font-size:17px;margin:0 0 2px}.sum p{margin:0;color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.list{list-style:none;margin:0;padding:4px 8px 12px}
+.row{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:10px;margin-bottom:4px}
+.row:hover{background:var(--card)}.row[aria-current=true]{background:var(--card);border-color:var(--line)}
+.row .t{display:block;font-weight:600}.row .t .chip{display:inline-block;margin-top:4px}
+.row .w{color:var(--mute);font-size:13px;margin-top:4px}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.lower,.exit{background:var(--redbg);color:var(--red)}.keep{background:var(--grnbg);color:var(--grn)}.fix,.ship{background:var(--blubg);color:var(--blu)}.value{background:var(--ambbg);color:var(--amb)}
+.main{padding:20px 22px 26px}
+.head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.head h3{font-size:22px;margin:0;line-height:1.2}.head .m{color:var(--mute);font-size:13px;margin-top:4px}
+.ours{text-align:right}.ours b{font-size:22px}.ours div{font-size:13px;color:var(--mute)}
+.rec{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px}
+.rec .rt{font-size:18px;font-weight:700;line-height:1.3}
+.rec p{margin:0;color:var(--ink)}
+.profit{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
+.key{background:var(--key);color:var(--keyink);font-weight:700;border-radius:6px;padding:2px 8px}
+.bad{color:var(--red);font-weight:600}
+.note{font-size:12px;color:var(--mute)}
+.pl{margin-top:18px}.pl .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.track{position:relative;height:38px;margin:6px 6px 0}
+.track .ln{position:absolute;left:0;right:0;top:18px;height:2px;background:var(--line)}
+.track .rg{position:absolute;top:13px;height:12px;background:var(--grnbg);border-radius:6px}
+.dot{position:absolute;top:14px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--mute)}
+.me{position:absolute;top:4px;margin-left:-19px;width:38px;height:30px;border-radius:15px;background:var(--key);border:2px solid var(--keyink);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--keyink)}
+.grp{margin-top:20px}.grp h4{margin:0 0 6px;font-size:14px;display:flex;gap:8px;align-items:center}
+.grp h4 span{color:var(--mute);font-weight:400}
+.cl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cl li{display:grid;grid-template-columns:minmax(0,1.3fr) 90px 110px minmax(0,1.4fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cl .n{font-weight:600}.cl .s{color:var(--mute);font-size:13px}
+.cl .u{font-weight:700;text-align:right}
+.x{border:1px solid var(--line);background:none;border-radius:8px;font-size:12px;padding:4px 8px;color:var(--mute);min-height:30px}
+.x:hover{color:var(--ink)}
+@media(max-width:700px){.cl li{grid-template-columns:minmax(0,1fr) auto}.cl .why{grid-column:1/-1}.cl .rv{display:none}}
+.more{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pill{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mute);background:none}
+.warn{margin-top:20px;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:13px}
+.warn ul{margin:4px 0 0;padding-left:18px}
+.fb{margin-top:12px;font-size:13px;color:var(--mute)}
+.fb a{color:var(--ink)}
+/* phone */
+.phone{width:360px;max-width:100%}
+.dev{border:10px solid #1d2329;border-radius:38px;background:var(--card);overflow:hidden;height:740px;display:flex;flex-direction:column}
+.pbar{padding:12px 16px 8px;border-bottom:1px solid var(--line)}
+.pbar .logo{font-size:16px}.pbar p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.pnav{display:flex;align-items:center;justify-content:space-between;padding:8px 10px}
+.pnav button{border:1px solid var(--line);background:var(--card);border-radius:10px;width:44px;height:44px;font-size:18px}
+.pnav span{font-size:13px;color:var(--mute)}
+.pc{padding:4px 16px 16px;overflow:auto;flex:1}
+.pc h3{font-size:18px;margin:6px 0 2px;line-height:1.25}.pc .m{font-size:13px;color:var(--mute)}
+.pc .rec{padding:12px}.pc .rec .rt{font-size:16px}
+.pc .cl li{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.pc .cl .why{grid-column:1/-1}.pc .cl .rv,.pc .cl .x{display:none}
+.pbtn{width:100%;margin-top:12px;border:1px solid var(--line);background:var(--soft);border-radius:10px;min-height:44px;font-weight:600}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13px;color:var(--mute)}
+button:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+</style>
+
+<div class="band"><div class="wrap">
+<h1>Ով է մրցակիցը և ինչ անել գնի հետ</h1>
+<p class="lead">Sellnex-ի էկրանի էսքիզը՝ համակարգչի և հեռախոսի համար։ Ապրանքներն ու մրցակիցները վերցված են մեր 10 ապրանքի ուսումնասիրությունից, իսկ ինքնարժեքը և շահույթի թվերը օրինակ են։ Սեղմեք ապրանքի վրա կամ «Մրցակից չէ» կոճակին։</p>
+
+<div class="stage">
+<div>
+<p class="lbl">Համակարգիչ</p>
+<div class="frame">
+<div class="bar"><span class="logo">Sellnex</span><nav class="nav"><span>Քարտեր</span><span>Շահույթ</span><b>Մրցակիցներ</b><span>Պատվերներ</span></nav><span class="shop">Խանութ՝ օրինակ · Մոսկվա, առաքման կետ</span></div>
+<div class="app">
+<aside class="side">
+<div class="sum"><h2>Ինչին նայել այսօր</h2><p id="sumtxt"></p></div>
+<div class="tabs" id="tabs"></div>
+<ul class="list" id="list"></ul>
+</aside>
+<section class="main" id="main"></section>
+</div>
+</div>
+</div>
+
+<div class="phone">
+<p class="lbl">Հեռախոս</p>
+<div class="dev">
+<div class="pbar"><span class="logo">Sellnex</span><p id="psum"></p></div>
+<div class="pnav"><button id="prev" aria-label="Նախորդ ապրանքը">‹</button><span id="pos"></span><button id="next" aria-label="Հաջորդ ապրանքը">›</button></div>
+<div class="pc" id="pc"></div>
+</div>
+</div>
+</div>
+
+<div class="legend"><span><span class="chip lower">Իջեցնել</span> գնի որոշում</span><span><span class="chip fix">Ուղղել</span> քարտ, տեսանելիություն կամ առաքում</span><span><span class="chip value">Ցույց տալ արժեքը</span> գինը ճիշտ է, գնորդը սխալ է համեմատում</span><span><span class="chip keep">Պահել</span> ամեն ինչ կարգին է</span></div>
+</div></div>
+
+<script>
+{
+const P=[
+{id:'raf',name:'Raffaello 150 գ',meta:'Վերավաճառող · 0 գնահատական · դիրք ~53',price:1092,u:728,unit:'₽/100գ',dec:'exit',dl:'Դուրս գալ',kind:'price',
+why:'Նույն ապրանքը այլ վաճառողների մոտ 1,6–1,8 անգամ էժան է',
+rt:'Նույն տուփը այլ վաճառողները վաճառում են 616–905 ₽-ով',
+rb:'Ապրանքը նույնն է, ուստի գնորդը համեմատում է միայն գինը, առաքումը և վարկանիշը։ Մրցելու համար պետք է իջնել մինչև մոտ 700 ₽։',
+pr:[['700 ₽-ով շահույթը՝','22 ₽'],['ձեր նվազագույնը՝','50 ₽']],bad:'Ցածր է նվազագույնից. խորհուրդ ենք տալիս դուրս գալ կամ նվազեցնել ինքնարժեքը։',
+d:[['Сладкоежка','150 գ · 109 գնահատական',411,616,'Նույն ապրանքը, առաքում՝ 19 դեկ.'],['FERRERO (վերավաճառող)','150 գ',445,668,'Նույն ապրանքը, առաքում՝ 23 դեկ.'],['Վերավաճառող','150 գ',603,905,'Նույն ապրանքը']],
+q:[['Raffaello ծաղկեփնջեր և «տորթեր»','5 քարտ · 884–1288 ₽/100գ',884,0,'Ներսում նույն ապրանքն է, բայց գնորդը վճարում է նվերի դիզայնի համար']],ind:3,hid:6,hidw:'Kinder հավաքածու, «Raffaello-ի համով» մածուկ, նմանակումներ',own:[],
+w:['Բրենդը նշված է 5 ձևով (Ferrero Rocher, FERRERO, Raffaello, Раффаэлло, Рафаэлло)։ Նույն ապրանքը գտել ենք անվանումով և քաշով։','Պաշտոնական Ferrero վաճառող չի գտնվել. չկա «պաշտոնական գին»։','Խաչված գները (մինչև −96%) հաշվի չեն առնված։']},
+{id:'mega',name:'Mega Chips թթվասեր-սոխ 4 × 100 գ',meta:'ВЭЛАГРО · 258 գնահատական · դիրք 16',price:482,u:120.5,unit:'₽/100գ',dec:'lower',dl:'Իջեցնել',kind:'price',
+why:'Նույն ձևաչափի մրցակիցները 7–15%-ով էժան են',
+rt:'Իջեցրեք մինչև 450 ₽',
+rb:'Ուղիղ մրցակիցները նույն 4 × 100 գ ձևաչափով են և ավելի էժան, իսկ գնահատականներով մենք նրանցից թույլ ենք։',
+pr:[['450 ₽-ով շահույթը՝','48 ₽'],['ձեր նվազագույնը՝','40 ₽']],
+d:[['МИРА','4 × 100 գ · 2246 գնահատական',112,448,'Նույն ձևաչափը, նույն համը, Բելառուս'],['«Белорусские»','4 × 100 գ',105,420,'Նույն ձևաչափը, Բելառուս']],
+q:[],ind:12,indw:'Մեծածախ 12–18 փաթեթ (85–96 ₽/100գ), ներմուծված չիպսեր',hid:1,own:[['Mega Chips, այլ համ','2 քարտ','Ձեր քարտերն են. մրցակից չեն, բայց կիսում են գնորդներին']],
+w:['Cheesl\'s-ի 4 քարտը մեկ склейка են. հաշվել ենք որպես մեկ մրցակից։']},
+{id:'cash',name:'Կեշյու բոված 150 գ',meta:'ЛИМОНКА · 17 գնահատական · ճշգրիտ որոնման մեջ չկա',price:314,u:209,unit:'₽/100գ',dec:'fix',dl:'Ուղղել տեսանելիությունը',kind:'card',
+why:'«кешью жареный 150 г» որոնման առաջին 20-ում չկա',
+rt:'Գինը չփոխել. 150 գ-ի մեջ դուք ամենաէժանն եք',
+rb:'Ճշգրիտ որոնման մեջ ձեր այս քարտը չի երևում, փոխարենը երևում է ձեր երկրորդ քարտը (333 ₽, 4 գնահատական)։ Ստուգեք անվանումը և բանալի բառերը, կամ որոշեք՝ պահե՞լ երկու քարտը։',
+pr:[['Գին բարձրացնելու տեղ կա՝','մինչև ~330 ₽']],
+d:[['Կեշյու բոված, բանկա (ամենաէժանը)','300–400 գ',144,0,'Նույն տեսակը, 2–2,7× քաշ'],['Կեշյու բոված, բանկա (ամենաթանկը)','300–400 գ',248,0,'Նույն տեսակը, 2–2,7× քաշ']],
+q:[['КранчиЭти, համեմված կեշյու','150 գ',222,333,'Նույն քաշը և գինը, բայց ուրիշ համ. ընկույզ, թե խորտիկ']],ind:8,indw:'500 գ փաթեթներ',hid:21,hidw:'14 «մեռած» քարտ (0–3 գնահատական, 3–8× գին), 1 կգ պաշարներ',own:[['Կեշյու 150 գ, երկրորդ քարտ','333 ₽ · 4 գնահատական','Նույն նկարը. մրցում է ձեր հիմնական քարտի հետ']],
+w:['₽/100գ-ը համեմատում ենք միայն նույն քաշային սեգմենտում. 1 կգ փաթեթները միշտ էժան են 100 գ-ի հաշվով։','Խաչված գինը (1940 ₽, «−84%») հաշվի չի առնված։']},
+{id:'waf',name:'Вафли Артек 400 գ',meta:'Баян сулу · 4,5 (42) · առաքում՝ 28 դեկ.',price:300,u:75,unit:'₽/100գ',dec:'ship',dl:'Ուղղել առաքումը',kind:'ship',
+why:'Գինը նորմալ է, բայց առաքումը 12 օր է, վարկանիշը՝ ամենացածրը',
+rt:'Գինը չփոխել. խնդիրը առաքումն ու որակն է',
+rb:'Դուք ուղիղ մրցակիցների միջակայքում եք, բայց ապրանքը ուղարկվում է ձեր պահեստից (12 օր, նրանցը՝ 1–4)։ Տեղափոխեք WB-ի պահեստ։ Կարծիքներում կրկնվում է՝ «չոր են, միջուկը կպչում է ատամներին»։',
+pr:[],
+d:[['Спартак «Артек»','11 × 72 գ · 5,0 (20)',62,490,'Նույն անունը, շոկոլադե միջուկ, ավելի էժան'],['АККОНД «Хуторок»','500 գ · 4,8 (265)',72,362,'Նույն տեսակը և քաշը, մեղրի համ, առաքում՝ 2 օր'],['КФ Спартак լիմոնի','5 × 72 գ · 4,7 (13)',77,276,'Նույն տեսակը և քաշը, ուրիշ համ, 19 դեկ.'],['«Динсладия»','900 գ · 4,7 (17)',92,824,'Նույն տեսակը, 2,25× քաշ, 20 դեկ.']],
+q:[['«Те Самые» 4 × 350 գ','1,4 կգ · 5,0 (1)',46,642,'3,5× քաշ և ընդամենը 1 գնահատական']],ind:11,indw:'Դիաբետիկ, մանկական, Milka, գլազուրով',hid:3,hidw:'3 կգ մեծածախ տուփեր, տորթի կորժեր',own:[],
+w:['Խաչված գինը (3300 ₽, «−91%») հաշվի չի առնված։','Վարկանիշը 1–3 գնահատականով քարտերի համար հաշվի չի առնված որպես որակի ազդանշան։']},
+{id:'mira',name:'Ասիական քաղցրավենիքի բոքս, 40 հատ',meta:'МираВкус · 4,9 (4225) · դիրք 3',price:1164,u:29,unit:'₽/հատ',dec:'value',dl:'Ցույց տալ արժեքը',kind:'card',
+why:'Գնորդը համեմատում է հատերով, իսկ ձերը 750 գ է',
+rt:'Գինը պահել, անվանման և առաջին նկարի մեջ գրել «750 գ»',
+rb:'Որոնման մեջ կողք կողքի են «41 հատ՝ 410 ₽» (ձեր մինի-բոքսը) և «40 հատ՝ 1164 ₽»։ Քաշը չի երևում, ուստի դուք 3 անգամ թանկ եք թվում։',
+pr:[],
+d:[['SWEET BOOM BOX','41 հատ · 4,8 (36070)',11,458,'Ասիական բոքս, ամենաուժեղ մրցակիցը'],['Азия На Вкус','75 հատ · 4,8 (2264)',11,798,'Ասիական բոքս'],['PICKY','35 հատ · 4,9 (8604)',11,388,'Ասիական բոքս'],['Al Janna','70 հատ · 4,8 (1789)',12,862,'Ասիական բոքս + բաժակ']],
+q:[['Холодок «Суши»','24 հատ',22,523,'Ասիական թեմա, բայց ռուսական մարմելադ']],ind:1,hid:6,hidw:'Pocky, մոչի, բրնձե կրեկեր՝ առանձին ապրանքներ',own:[['Մինի-բոքս 35 հատ','367 ₽ · 58305 գնահատական','Ձեր էժան տարբերակը'],['Մինի-բոքս 41 հատ','410 ₽ · 44396 գնահատական','Ձեր էժան տարբերակը']],
+w:['Մրցակիցների քաշը անհայտ է. ₽/հատ-ը այստեղ մոլորեցնող է։ Ավելացրեք նրանց քաշը՝ ճշգրիտ համեմատության համար։']},
+{id:'hol',name:'Եվրոպական մարմելադ, նվեր 500 գ',meta:'Холодок · 4,8 (7612) · դիրք 10',price:626,u:125,unit:'₽/100գ',dec:'keep',dl:'Պահել',kind:'ok',
+why:'Նվերի տուփերի միջակայքում եք, գնահատականներով՝ առաջինը',
+rt:'Գինը պահել',
+rb:'Դեկտեմբերին ձեր մրցակիցները նվերի տուփերն են։ Հունվարին նվերի պահանջարկը կընկնի, և մրցակիցները կլինեն կշռով մարմելադները (53–72 ₽/100գ)։ Կհիշեցնենք։',
+pr:[],
+d:[['Сладуси','նվերի տուփ · 676 գնահատական',112,560,'Նույն տեսակը, նույն պատճառը (նվեր)'],['EVIZA','նվերի տուփ · 7056 գնահատական',101,505,'Նույն տեսակը, նույն պատճառը (նվեր)']],
+q:[['МАРМЕЛАДЫЧ, լակրիցա','նվեր',233,0,'Նվեր է, բայց համը բոլորը չեն սիրում']],ind:8,indw:'KDV կշռով 500 գ բանկաներ՝ այլ գնման պատճառ',hid:4,own:[],
+w:['WB-ում ձեր ապրանքը «Подарочные наборы» կատեգորիայում է, իսկ մրցակիցների մեծ մասը՝ «Мармелад»-ում։ Մրցակիցներին գտել ենք որոնման արդյունքներով, ոչ թե կատեգորիայով։']}
+];
+const T=[['all','Բոլորը'],['price','Գին'],['card','Քարտ'],['ship','Առաքում'],['ok','Կարգին է']];
+let cur=0,tab='all',removed=new Set(),fixes=0;
+const $=s=>document.getElementById(s);
+const fmt=n=>String(n).replace('.',',');
+const vis=()=>P.filter(p=>tab==='all'||p.kind===tab);
+function line(p,ds){
+  const vals=ds.map(c=>c[2]).concat(p.u),mn=Math.min(...vals),mx=Math.max(...vals),pad=(mx-mn)*.08||5,a=mn-pad,b=mx+pad,x=v=>((v-a)/(b-a)*100).toFixed(1);
+  const dm=ds.map(c=>c[2]);const lo=Math.min(...dm),hi=Math.max(...dm);
+  return `<div class="pl"><div class="lab"><span>Ուղիղ մրցակիցներ՝ ${fmt(lo)}–${fmt(hi)} ${p.unit}</span><span>Դուք՝ ${fmt(p.u)}</span></div>
+  <div class="track"><div class="ln"></div><div class="rg" style="left:${x(lo)}%;width:${x(hi)-x(lo)}%"></div>${ds.map(c=>`<div class="dot" style="left:${x(c[2])}%" title="${c[0]}"></div>`).join('')}<div class="me" style="left:${x(p.u)}%">Դուք</div></div></div>`}
+function comp(c,i,k,btn){
+  return `<li><div><div class="n">${c[0]}</div><div class="s">${c[1]}</div></div><div class="u">${fmt(c[2])}</div><div class="s rv">${c[3]?c[3]+' ₽':''}</div><div class="s why">${c[4]}</div>${btn?`<button class="x" data-k="${k}">Մրցակից չէ</button>`:''}</li>`}
+function detail(p,phone){
+  const ds=p.d.filter((c,i)=>!removed.has(p.id+'d'+i));
+  const dl=p.d.map((c,i)=>removed.has(p.id+'d'+i)?'':comp(c,i,p.id+'d'+i,!phone)).join('');
+  const show=phone?ds.slice(0,3).map((c)=>comp(c,0,'',false)).join(''):dl;
+  return `<div class="${phone?'':'head'}"><div><${phone?'h3':'h3'}>${p.name}</${phone?'h3':'h3'}><div class="m">${p.meta}</div></div>${phone?'':`<div class="ours"><b>${p.price} ₽</b><div>${fmt(p.u)} ${p.unit}</div></div>`}</div>
+  <div class="rec"><span><span class="chip ${p.dec}">${p.dl}</span></span><div class="rt">${p.rt}</div>${phone?'':`<p>${p.rb}</p>`}
+  ${p.pr.length?`<div class="profit">${p.pr.map((x,i)=>`<span>${x[0]} ${i===0?`<span class="key">${x[1]}</span>`:x[1]}</span>`).join('')}</div>`:''}
+  ${p.bad?`<div class="bad">${p.bad}</div>`:''}${p.pr.length?'<div class="note">Հաշվարկը՝ ձեր ինքնարժեքով և WB-ի պահումներով (օրինակ)</div>':''}</div>
+  ${ds.length?line(p,ds):''}
+  <div class="grp"><h4><span class="chip keep">Ուղիղ</span> ${ds.length} <span>· ${phone?'ամենամոտ 3-ը':'նույն տեսակը, քաշը և գնման պատճառը'}</span></h4><ul class="cl">${show}</ul></div>
+  ${phone?`<button class="pbtn">Բոլոր մրցակիցները և պատճառները</button>`:`
+  ${p.q.length?`<div class="grp"><h4><span class="chip value">Վիճելի</span> ${p.q.length} <span>· որոշեք դուք</span></h4><ul class="cl">${p.q.map((c,i)=>comp(c,i,p.id+'q'+i,true)).join('')}</ul></div>`:''}
+  <div class="more">${p.own.length?p.own.map(o=>`<span class="pill"><b>Ձեր քարտը.</b> ${o[0]}, ${o[1]}. ${o[2]}</span>`).join(''):''}
+  <button class="pill">Անուղղակի ${p.ind}${p.indw?` · ${p.indw}`:''}</button>
+  <button class="pill">Մրցակից չէ ${p.hid+[...removed].filter(k=>k.startsWith(p.id)).length}${p.hidw?` · ${p.hidw}`:''}</button></div>
+  ${p.w.length?`<div class="warn"><b>Տվյալների մասին</b><ul>${p.w.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+  <div class="fb">${fixes?`Ձեր ուղղումները՝ ${fixes}. դրանցով չափում ենք, թե որքան ճիշտ ենք գտնում մրցակիցներին։ <a href="#" id="undo">Հետ բերել</a>`:'Սխալ մրցակից եք տեսնում. սեղմեք «Մրցակից չէ»։ Ձեր ուղղումներով չափում ենք ճշգրտությունը։'}</div>`}`}
+function render(){
+  const v=vis();if(!v.includes(P[cur]))cur=P.indexOf(v[0]);
+  const need=P.filter(p=>p.kind!=='ok').length;
+  $('sumtxt').textContent=`${P.length} ապրանքից ${need}-ը պահանջում են որոշում`;
+  $('psum').textContent=`Այսօր՝ ${need} որոշում`;
+  $('tabs').innerHTML=T.map(t=>`<button class="tab" data-t="${t[0]}" aria-pressed="${t[0]===tab}">${t[1]}</button>`).join('');
+  $('list').innerHTML=v.map(p=>{const i=P.indexOf(p);return `<li><button class="row" data-i="${i}" aria-current="${i===cur}"><span class="t"><span>${p.name}</span><br><span class="chip ${p.dec}">${p.dl}</span></span><span class="w">${p.why}</span></button></li>`}).join('');
+  $('main').innerHTML=detail(P[cur],false);
+  $('pc').innerHTML=detail(P[cur],true);
+  $('pos').textContent=`${v.indexOf(P[cur])+1} / ${v.length}`;
+}
+let last=[];
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]'),r=e.target.closest('[data-i]'),x=e.target.closest('[data-k]');
+  if(t){tab=t.dataset.t;render()}
+  else if(r){cur=+r.dataset.i;render()}
+  else if(x){removed.add(x.dataset.k);last.push(x.dataset.k);fixes++;render()}
+  else if(e.target.id==='undo'){e.preventDefault();const k=last.pop();if(k){removed.delete(k);fixes--;render()}}
+});
+const step=d=>{const v=vis();let j=v.indexOf(P[cur])+d;j=(j+v.length)%v.length;cur=P.indexOf(v[j]);render()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+render();
+}
+</script>
