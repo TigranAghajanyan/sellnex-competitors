@@ -1,0 +1,26 @@
+{
+  "name": "sellnex-competitors",
+  "private": true,
+  "type": "module",
+  "description": "Wildberries competitors and pricing advice for a seller (Sellnex take-home, part 2)",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "data": "node scripts/build-data.mjs",
+    "dev": "vite web",
+    "build": "npm run data && vite build web",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11",
+    "wrangler": "^3.114.17"
+  }
+}
